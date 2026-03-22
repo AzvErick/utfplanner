@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+# CORS
+app:
+  cors:
+    allowed-origins: http://localhost:5173,http://localhost:3000
+  
+  # Google Calendar OAuth2
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:your-client-id}
+    client-secret: ${GOOGLE_CLIENT_SECRET:your-client-secret}
+    redirect-uri: ${GOOGLE_REDIRECT_URI:http://localhost:8080/api/auth/google/callback}
+    scopes: https://www.googleapis.com/auth/calendar.events
+
+  # Notion Integration
+  notion:
+    api-key: ${NOTION_API_KEY:your-notion-api-key}
+    api-version: "2022-06-28"
+    base-url: https://api.notion.com/v1
+
+logging:
+  level:
+    com.utfplanner: DEBUG

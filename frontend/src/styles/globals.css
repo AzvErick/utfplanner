@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c8d3e0;
+  border-radius: 3px;
+}
+
+@layer base {
+  body {
+    background-color: #EAF0F8;
+    color: #111827;
+  }
+}

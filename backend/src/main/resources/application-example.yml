@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173,http://localhost:3000
+  
+  google:
+    client-id: YOUR_GOOGLE_CLIENT_ID_HERE
+    client-secret: YOUR_GOOGLE_CLIENT_SECRET_HERE
+    redirect-uri: http://localhost:8080/api/auth/google/callback
+    scopes: https://www.googleapis.com/auth/calendar.events
+
+  notion:
+    api-key: YOUR_NOTION_INTEGRATION_SECRET_HERE
+    api-version: "2022-06-28"
+    base-url: https://api.notion.com/v1
